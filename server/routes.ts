@@ -25,6 +25,9 @@ export async function registerRoutes(
           message: err.errors[0].message,
           field: err.errors[0].path.join('.'),
         });
+      } else if (typeof err === "object" && err && "statusCode" in err) {
+        const statusCode = (err as any).statusCode ?? 500;
+        res.status(statusCode).json({ message: (err as any).message ?? "Internal server error" });
       } else {
         res.status(500).json({ message: "Internal server error" });
       }
@@ -70,19 +73,29 @@ export async function registerRoutes(
       };
       res.json(stats);
     } catch (err) {
-        res.status(500).json({ message: "Failed to calculate stats" });
+        if (typeof err === "object" && err && "statusCode" in err) {
+          const statusCode = (err as any).statusCode ?? 500;
+          res.status(statusCode).json({ message: (err as any).message ?? "Failed to calculate stats" });
+        } else {
+          res.status(500).json({ message: "Failed to calculate stats" });
+        }
     }
   });
 
   // Seed data if empty
-  const sessions = await storage.getSessions();
-  if (sessions.length === 0) {
+  try {
+    const sessions = await storage.getSessions();
+    if (sessions.length === 0) {
       console.log("Seeding database...");
       await storage.createSession({ category: 'career', durationMinutes: 45, status: 'completed', cupType: 'medium' });
       await storage.createSession({ category: 'health', durationMinutes: 30, status: 'completed', cupType: 'medium' });
       await storage.createSession({ category: 'home', durationMinutes: 15, status: 'completed', cupType: 'small' });
       await storage.createSession({ category: 'career', durationMinutes: 60, status: 'completed', cupType: 'tall_gold' });
       await storage.createSession({ category: 'career', durationMinutes: 10, status: 'abandoned' });
+    }
+  } catch (err) {
+    // Do not prevent server boot if database is unavailable.
+    console.warn("[routes] seed skipped:", (err as any)?.message ?? err);
   }
 
   return httpServer;

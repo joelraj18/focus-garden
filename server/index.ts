@@ -1,7 +1,9 @@
+import "dotenv/config";
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
+import { checkDbConnection } from "./db";
 
 const app = express();
 const httpServer = createServer(app);
@@ -60,14 +62,28 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  const dbOk = await checkDbConnection();
+  if (dbOk) {
+    log("database connection OK", "db");
+  } else if (process.env.DATABASE_URL) {
+    log("database unreachable; API will return 503 for DB-backed routes", "db");
+  } else {
+    log("DATABASE_URL not set; API will return 503 for DB-backed routes", "db");
+  }
+
   await registerRoutes(httpServer, app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
 
+    // Centralized error logging without crashing the server
+    log(`${status} ${message}`, "express-error");
+    if (process.env.NODE_ENV !== "production") {
+      console.error(err);
+    }
+
     res.status(status).json({ message });
-    throw err;
   });
 
   // importantly only setup vite in development and after

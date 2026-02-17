@@ -35,19 +35,25 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50 pb-24 md:pb-0 md:pl-0">
-      <main className="max-w-4xl mx-auto p-4 md:p-8 space-y-8">
+    <div className="min-h-screen bg-gradient-to-b from-neutral-950 via-neutral-950 to-black pb-24 md:pb-0 md:pl-0">
+      <main className="max-w-4xl mx-auto p-4 md:p-8 space-y-8 text-foreground">
         
         {/* Header Section */}
         <header className="flex justify-between items-center">
           <div>
-            <h1 className="text-3xl font-display font-bold text-foreground">Focus Field</h1>
-            <p className="text-muted-foreground mt-1">Ready to be productive today?</p>
+            <h1 className="text-3xl font-display font-bold text-foreground">
+              Focus Field
+            </h1>
+            <p className="text-muted-foreground mt-1">
+              Ready to be productive today?
+            </p>
           </div>
           
-          <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-border/50">
+          <div className="flex items-center gap-2 bg-neutral-900/80 px-4 py-2 rounded-full shadow-lg shadow-black/40 border border-red-500/40">
             <Flame className="text-orange-500 fill-orange-500" size={20} />
-            <span className="font-bold text-foreground">{stats?.currentStreak || 0}</span>
+            <span className="font-bold text-foreground">
+              {stats?.currentStreak || 0}
+            </span>
           </div>
         </header>
 
@@ -56,9 +62,9 @@ export default function Dashboard() {
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white rounded-3xl p-6 shadow-sm border border-border/50 flex flex-col justify-between h-40"
+            className="bg-neutral-900/80 rounded-3xl p-6 shadow-xl shadow-black/40 border border-neutral-800 flex flex-col justify-between h-40"
           >
-            <div className="p-3 bg-indigo-50 w-fit rounded-xl text-indigo-600">
+            <div className="p-3 bg-indigo-900/60 w-fit rounded-xl text-indigo-300">
               <Clock size={24} />
             </div>
             <div>
@@ -73,9 +79,9 @@ export default function Dashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-white rounded-3xl p-6 shadow-sm border border-border/50 flex flex-col justify-between h-40"
+            className="bg-neutral-900/80 rounded-3xl p-6 shadow-xl shadow-black/40 border border-neutral-800 flex flex-col justify-between h-40"
           >
-            <div className="p-3 bg-emerald-50 w-fit rounded-xl text-emerald-600">
+            <div className="p-3 bg-emerald-900/60 w-fit rounded-xl text-emerald-300">
               <Calendar size={24} />
             </div>
             <div>

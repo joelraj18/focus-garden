@@ -28,8 +28,8 @@ export default function Stats() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50 pb-24 md:pl-0">
-      <main className="max-w-4xl mx-auto p-4 md:p-8 space-y-8">
+    <div className="min-h-screen bg-gradient-to-b from-neutral-950 via-neutral-950 to-black pb-24 md:pl-0">
+      <main className="max-w-4xl mx-auto p-4 md:p-8 space-y-8 text-foreground">
         <header>
           <h1 className="text-3xl font-display font-bold text-foreground">Statistics</h1>
           <p className="text-muted-foreground mt-1">Breakdown of your focus time.</p>
@@ -37,7 +37,7 @@ export default function Stats() {
 
         <div className="grid md:grid-cols-2 gap-6">
           {/* Main Chart */}
-          <div className="bg-white rounded-3xl p-6 shadow-sm border border-border/50 h-[400px]">
+          <div className="bg-neutral-900/80 rounded-3xl p-6 shadow-xl shadow-black/40 border border-neutral-800 h-[400px]">
             <h3 className="text-lg font-bold mb-6">Focus Distribution</h3>
             {categoryData.length > 0 ? (
               <ResponsiveContainer width="100%" height="80%">
@@ -69,7 +69,7 @@ export default function Stats() {
 
           {/* Detailed Stats */}
           <div className="grid grid-rows-3 gap-6">
-            <div className="bg-white rounded-3xl p-6 shadow-sm border border-border/50 flex items-center justify-between">
+            <div className="bg-neutral-900/80 rounded-3xl p-6 shadow-xl shadow-black/40 border border-neutral-800 flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Total Focus Time</p>
                 <p className="text-3xl font-display font-bold mt-1">
@@ -82,14 +82,14 @@ export default function Stats() {
               </div>
             </div>
 
-            <div className="bg-white rounded-3xl p-6 shadow-sm border border-border/50 flex items-center justify-between">
+            <div className="bg-neutral-900/80 rounded-3xl p-6 shadow-xl shadow-black/40 border border-neutral-800 flex items-center justify-between">
                <div>
                 <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Total Sessions</p>
                 <p className="text-3xl font-display font-bold mt-1">{stats?.totalSessions || 0}</p>
               </div>
             </div>
 
-            <div className="bg-white rounded-3xl p-6 shadow-sm border border-border/50 flex items-center justify-between">
+            <div className="bg-neutral-900/80 rounded-3xl p-6 shadow-xl shadow-black/40 border border-neutral-800 flex items-center justify-between">
                <div>
                 <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Current Streak</p>
                 <p className="text-3xl font-display font-bold mt-1">{stats?.currentStreak || 0} <span className="text-lg text-muted-foreground font-medium">days</span></p>
