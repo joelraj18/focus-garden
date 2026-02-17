@@ -9,3 +9,5 @@ vite.config.ts.*
 npm-debug.log*
 yarn-error.log*
 .local/
+.agents/
+.cursor/
